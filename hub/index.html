@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8"><meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1c2a16"><title>Cat on Rails</title>
+<meta property="og:title" content="Cat on Rails"><meta property="og:description" content="Ride with the cat. Play the free test."><meta property="og:image" content="https://igorov19.github.io/cat-on-rails/icon.jpg">
+<link rel="icon" href="../icon.jpg"><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+@font-face{font-family:Lilita;src:url(a/lilita.ttf);font-display:block}
+:root{--sun:#ffc93c;--ember:#ff7a1a;--bark:#4a1c08;--leaf:#1f6b52;--cream:#fff6dc;--st:var(--tg-content-safe-area-inset-top,0px);--sb:max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px))}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;position:fixed;inset:0;background:#14180d;color:var(--cream);font:500 16px/1.4 system-ui,-apple-system,Roboto,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+h1,h2,.b,.stop span{font-family:Lilita,system-ui;font-weight:400}
+#ui{position:absolute;left:0;right:0;bottom:0;height:var(--ui);padding:0 22px calc(var(--sb) + 10px);display:flex;flex-direction:column;pointer-events:none;max-width:560px;margin:auto}
+#card{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(8px,1.6vh,14px);text-align:center;transition:opacity .16s,transform .22s;text-shadow:0 2px 3px #000c,0 0 14px #000a}
+#card.off{opacity:0;transform:translateY(10px)}
+h2{font-size:clamp(27px,4.4vh,38px);line-height:1.05;text-wrap:balance}
+p{font-size:clamp(15px,1.95vh,17px);text-wrap:balance}
+.row{display:flex;gap:10px;justify-content:center}
+.b{pointer-events:auto;flex:1;max-width:360px;border:3px solid #ffe08a;border-radius:20px;color:#fff;background:linear-gradient(#ff9d33,#f0560f);box-shadow:0 5px 0 #8f2c03,0 9px 18px #0009;font-size:clamp(20px,2.9vh,25px);line-height:1;padding:clamp(13px,1.9vh,18px) 12px;text-shadow:0 2px 0 #7a2503,0 0 2px #7a2503;cursor:pointer}
+.b:active{transform:translateY(4px);box-shadow:0 1px 0 #8f2c03,0 3px 8px #0009}
+.b.g{background:linear-gradient(#3c9b78,#1c6049);box-shadow:0 5px 0 #0d3327,0 9px 18px #0009;text-shadow:0 2px 0 #0d3327}.b.g:active{box-shadow:0 1px 0 #0d3327}
+.b:disabled{filter:saturate(.25) brightness(.75)}
+.b:focus-visible,.stop:focus-visible,.face:focus-visible,.chip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.faces{display:flex;justify-content:center;gap:4px;margin-bottom:2px}#card.fb{gap:clamp(6px,1.1vh,12px)}#card.fb .b{padding:clamp(11px,1.5vh,16px) 12px}
+.face{pointer-events:auto;width:clamp(46px,min(15.5vw,7.4vh),66px);aspect-ratio:1;border:0;border-radius:50%;background:url(a/faces.webp) 0 0/500% 100%;filter:saturate(.55) brightness(.72);transition:transform .16s,filter .16s;cursor:pointer}
+.face.on{transform:scale(1.2);filter:drop-shadow(0 0 8px var(--sun))}
+.chips{display:flex;justify-content:center;gap:7px}
+.chip{pointer-events:auto;border:2px solid #fff5;border-radius:12px;background:#0007;color:var(--cream);font:600 14px system-ui;padding:9px 11px;cursor:pointer}.chip.on{background:var(--sun);border-color:var(--sun);color:var(--bark)}
+#line{position:relative;display:flex;justify-content:space-between;height:62px;margin-top:6px}
+#line:before,#line:after{content:"";position:absolute;left:8%;right:8%;top:19px;height:3px;background:#d9d2c0;box-shadow:0 7px 0 #d9d2c0;border-radius:2px;opacity:.85}
+#line:after{height:15px;top:16px;background:repeating-linear-gradient(90deg,#6b4122 0 5px,transparent 5px 15px);box-shadow:none;z-index:-1}
+.stop{pointer-events:auto;position:relative;z-index:1;width:20%;border:0;background:none;color:var(--cream);padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
+.stop i{width:44px;height:44px;border-radius:50%;background:#3a2412;border:3px solid #b9884e;display:grid;place-items:center;transition:transform .2s,background .2s,border-color .2s}
+.stop svg{width:22px;height:22px;fill:var(--cream)}.stop span{font-size:13px;opacity:.85;text-shadow:0 1px 3px #000}
+.stop.on i{background:linear-gradient(#ff9d33,#f0560f);border-color:#ffe08a;transform:scale(1.14)}.stop.on span{opacity:1;color:var(--sun)}
+h1{position:absolute;left:0;right:0;top:calc(var(--st) + var(--tg-safe-area-inset-top,0px) + 14px);text-align:center;font-size:clamp(34px,6vh,52px);line-height:1;color:var(--sun);-webkit-text-stroke:9px var(--bark);paint-order:stroke fill;filter:drop-shadow(0 4px 4px #0008);pointer-events:none}
+#load{position:absolute;inset:0;background:#14180d;display:grid;place-content:center;justify-items:center;gap:18px;transition:opacity .35s;z-index:5}#load b{display:block;width:210px;height:12px;border-radius:7px;background:#fff2;overflow:hidden}#load u{display:block;height:100%;width:0;background:var(--sun)}#load img{width:120px;border-radius:26px}
+@media (orientation:landscape) and (max-height:520px){#ui{left:auto;right:0;width:46%;height:100%;padding-top:54px}h1{font-size:30px;right:46%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<h1>Cat on Rails</h1>
+<main id="ui"><section id="card" aria-live="polite"></section><nav id="line"></nav></main>
+<div id="load"><img src="../icon.jpg" alt="Cat on Rails"><b><u></u></b></div>
+<script>
+"use strict";
+/* ---------- вміст: тексти, адреси, станції ---------- */
+const GAME="https://igorov19.github.io/cat-on-rails/",APK="https://github.com/Igorov19/cat-on-rails/releases/latest/download/CatOnRails.apk",BOT="https://t.me/catonrails_bot",CHANNEL="https://t.me/catonrails";
+const tg=window.Telegram&&Telegram.WebApp,inTg=!!(tg&&tg.initData),has=v=>inTg&&tg.isVersionAtLeast(v);
+const lang=((inTg&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.language_code)||navigator.language||"en").toLowerCase().startsWith("de")?"de":"en";
+const isAndroid=/android/i.test(navigator.userAgent),isApple=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const T={en:{nav:["Play","Android","Photo","Feedback","Next"],
+ play:["Take the cat for a ride","Two worlds, two bosses, about 10 minutes. Turn your phone sideways to play.","Play now"],
+ apk:["Install it on Android","53 MB. Your phone will ask you to allow the download. Prefer not to install? Play in the browser.","Download the game"],ios:["iPhone needs no download","The game opens right in your browser. The Android file is for Android phones only.","Play on iPhone"],
+ photo:["Get your photo with the cat","Were you in our TikTok LIVE? Send the bot your TikTok name and it looks for your picture.","Find my photo"],
+ fb:["How was your ride?","","Send to the cat"],far:["Jungle","Cobra","Snow","Yeti"],farq:"How far did you get?",
+ next:["Next stop: the volcano","A giant worm is waiting there. Viktor invents this game and builds it together with Claude, an AI by Anthropic.","Follow the channel"]},
+de:{nav:["Spielen","Android","Foto","Feedback","Bald"],
+ play:["Fahr mit der Katze los","Zwei Welten, zwei Bosse, etwa 10 Minuten. Dreh dein Handy zum Spielen quer.","Jetzt spielen"],
+ apk:["Auf Android installieren","53 MB. Dein Handy fragt, ob du den Download erlaubst. Lieber nicht installieren? Spiel im Browser.","Spiel herunterladen"],ios:["Auf dem iPhone ohne Download","Das Spiel öffnet sich direkt im Browser. Die Android-Datei ist nur für Android-Handys.","Auf dem iPhone spielen"],
+ photo:["Hol dir dein Foto mit der Katze","Warst du in unserem TikTok LIVE? Schick dem Bot deinen TikTok-Namen und er sucht dein Bild.","Mein Foto finden"],
+ fb:["Wie war deine Fahrt?","","An die Katze senden"],far:["Dschungel","Kobra","Schnee","Yeti"],farq:"Wie weit bist du gekommen?",
+ next:["Nächster Halt: der Vulkan","Dort wartet ein Riesenwurm. Viktor erfindet dieses Spiel und baut es zusammen mit Claude, einer KI von Anthropic.","Dem Kanal folgen"]}}[lang];
+document.documentElement.lang=lang;
+const web=u=>inTg?tg.openLink(u):window.open(u,"_blank")||(location.href=u),tme=u=>inTg?tg.openTelegramLink(u):location.href=u;
+const vote={face:-1,far:-1};
+const STOPS=[{id:"play",t:T.play,go:()=>web(GAME)},{id:"apk",t:isApple?T.ios:T.apk,go:()=>web(isApple?GAME:APK)},{id:"photo",t:T.photo,go:()=>tme(BOT+"?start=photo")},{id:"feedback",t:T.fb,go:()=>tme(`${BOT}?start=fb_${vote.face+1}_${vote.far+1}`)},{id:"next",t:T.next,go:()=>tme(CHANNEL)}];
+const ICON=['<path d="M7 4l13 8-13 8z"/>','<path d="M11 3h2v9l3.5-3.5L18 10l-6 6-6-6 1.500-1.500L11 12zM4 18h16v3H4z"/>','<path d="M9 4l-1.500 2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.500L15 4zm3 4.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9z"/>','<path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 5v-5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>','<path d="M2 21L9 8l1.500 1.500L12 8l1.500 1.500L15 8l7 13zM11 2h2v4h-2z"/>'];
+/* ---------- екран ---------- */
+const $=q=>document.querySelector(q),card=$("#card"),line=$("#line");let cur=-1;
+const buzz=(k="light")=>{if(has("6.1"))tg.HapticFeedback.impactOccurred(k)};
+STOPS.forEach((s,i)=>{const b=document.createElement("button");b.className="stop";b.innerHTML=`<i><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[i]}</svg></i><span></span>`;b.lastChild.textContent=T.nav[i];b.onclick=()=>goTo(i);line.append(b)});
+const el=(n,c,t)=>{const e=document.createElement(n);if(c)e.className=c;if(t)e.textContent=t;return e};
+function render(i){const s=STOPS[i];card.classList.toggle("fb",s.id==="feedback");card.replaceChildren(el("h2","",s.t[0]));
+  if(s.id==="feedback"){const f=el("div","faces");for(let k=0;k<5;k++){const b=el("button","face"+(vote.face===k?" on":""));b.style.backgroundPositionX=k*25+"%";b.setAttribute("aria-label",(k+1)+"/5");b.onclick=()=>{vote.face=k;bubble=1;buzz("medium");render(i)};f.append(b)}
+    const h=el("div","chips");T.far.forEach((x,k)=>{const b=el("button","chip"+(vote.far===k?" on":""),x);b.onclick=()=>{vote.far=k;buzz();render(i)};h.append(b)});card.append(f,el("p","",T.farq),h)}
+  else card.append(el("p","",s.t[1]));
+  const r=el("div","row"),b=el("button","b"+(s.id==="apk"&&!isApple?" g":""),s.t[2]);b.disabled=s.id==="feedback"&&vote.face<0;b.onclick=()=>{buzz("heavy");hop=1;s.go()};r.append(b);card.append(r)}
+function show(i){if(i===cur)return;cur=i;[...line.children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-current",k===i?"step":"false")});card.classList.add("off");buzz("rigid");setTimeout(()=>{render(i);card.classList.remove("off")},150)}
+/* ---------- світ: шари графіки з гри, один вимір = піксель екрана гри заввишки 1080 ---------- */
+const cv=$("#c"),g=cv.getContext("2d"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,STEP=1750,G=965;
+const WORLDS=[{sky:"j_sky",ground:["j_ground",4096,122],layers:[["j_far",2867,1075,.16,925],["j_mid",3195,1184,.32,950],["j_near",3604,1284,.55,985]],glow:[90,255,190],to:1.5},
+ {sky:"s_sky",ground:["s_ground",4096,326],layers:[["s_peaks",2540,779,.07,800],["s_far",2376,595,.16,890],["s_mid",2949,900,.32,940],["s_near",3523,1191,.55,995]],glow:[255,120,40],to:3.5},
+ {sky:null,ground:["v_ground",4096,122],layers:[["v_far",2700,846,.13,1000]],to:99}];
+const NAMES=["j_sky","j_far","j_mid","j_near","j_ground","s_sky","s_peaks","s_far","s_mid","s_near","s_ground","v_far","v_ground","track","cat","cart","blocky","yeti","cobra","faces","coin"],IM={};
+let W=0,H=0,S=1,cx=0,pos=0,vel=0,aim=0,drag=null,dist=0,time=0,hop=0,hopY=0,bubble=0,tilt=0,flash=0,world=0;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.width=Math.round(innerWidth*d);H=cv.height=Math.round(innerHeight*d);const wide=innerWidth>innerHeight&&innerHeight<=520,big=innerWidth>760,ui=wide?0:Math.max(326,Math.min(392,innerHeight*.445));document.documentElement.style.setProperty("--ui",wide?"100%":ui+"px");const gy=wide?H*.8:H-ui*d-16*d;S=gy/(G+(wide?60:big?60:20));S=Math.max(S,.42*d);offY=gy-G*S;cx=wide?W*.26:big?W*.42:W*.4}
+let offY=0;const X=(wx,p=1)=>(wx-pos*STEP)*p*S+cx,Y=y=>y*S+offY;
+function layer(im,w,a,p,y,x0,x1){const tw=w*S,th=im.height*tw/im.width;let x=(X(0,p)%tw+tw)%tw-tw;x-=tilt*p*26*S;for(;x<x1;x+=tw)if(x+tw>x0)g.drawImage(im,x,Y(y-a),tw+1,th)}
+function sprite(n,count,i,x,y,k){const im=IM[n],w=im.width/count;g.drawImage(im,w*i,0,w,im.height,x,y,w*k,im.height*k)}
+const embers=Array.from({length:46},()=>[Math.random(),Math.random(),Math.random()]);
+function drawWorld(w,x0,x1){const o=WORLDS[w];g.save();g.beginPath();g.rect(x0,0,x1-x0,H);g.clip();
+  if(o.sky)g.drawImage(IM[o.sky],0,0,W,Math.max(Y(G),1));else{const q=g.createLinearGradient(0,0,0,Y(G));q.addColorStop(0,"#1a0a1c");q.addColorStop(.55,"#5e1a22");q.addColorStop(1,"#f0702a");g.fillStyle=q;g.fillRect(0,0,W,H)}
+  for(const [n,lw,a,p,y] of o.layers)layer(IM[n],lw,a,p,y,x0,x1);
+  props(w);const [n,gw,ga]=o.ground;layer(IM[n],gw,ga,1,G,x0,x1);const below=Y(G-ga)+IM[n].height*gw*S/IM[n].width;const deep=["29,18,10","38,49,62","27,13,16"][w],fade=g.createLinearGradient(0,below-300*S,0,below);fade.addColorStop(0,`rgba(${deep},0)`);fade.addColorStop(1,`rgb(${deep})`);g.fillStyle=fade;g.fillRect(x0,below-300*S,x1-x0,300*S);if(below<H){g.fillStyle=`rgb(${deep})`;g.fillRect(x0,below-1,x1-x0,H-below+1)}
+  if(w){g.fillStyle=w===1?"#fff":"#ffb14a";for(const [a,b,c] of embers){const sp=w===1?.045:-.06,yy=((b+time*sp*(.5+c))%1+1)%1,xx=((a+Math.sin(time*.6+c*9)*.02-pos*.6*(.4+c))%1+1)%1;g.globalAlpha=w===1?.35+.5*c:(.4+.6*c)*(1-Math.abs(yy-.6));g.beginPath();g.arc(xx*W,yy*Y(G),(1+c*2.2)*S*2.4,0,7);g.fill()}g.globalAlpha=1}
+  g.restore()}
+function props(w){const t=calm?0:time;
+  if(w===0){const k=1.05,h=IM.cobra.height*k;g.save();g.translate(X(330),Y(G+95));g.rotate(Math.sin(t*1.1)*.035);g.drawImage(IM.cobra,-IM.cobra.width*k*S*.32,-h*S,IM.cobra.width*k*S,h*S);g.restore()
+    const f=Math.floor(t*7)%6;sprite("blocky",6,f,X(STEP+165),Y(G-330),1.06*S)}
+  if(w===1){const k=1.32*S,x=X(2*STEP+150)+327*k;g.save();g.translate(x,0);g.scale(-1,1);sprite("yeti",6,Math.floor(t*5)%6,0,Y(G-478),k);g.restore()}}
+function finder(){const a=1-Math.abs(pos-2)*4;if(a<=0)return;const x0=cx-205*S,x1=Math.min(W-14,X(2*STEP+600)),y0=Y(G-560),y1=Y(G+6),l=62*S;g.globalAlpha=a;g.strokeStyle="#fff";g.lineWidth=7*S;g.lineCap="round";g.lineJoin="round";g.shadowColor="#0008";g.shadowBlur=8;for(const [x,y,u,v] of [[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]]){g.beginPath();g.moveTo(x+u*l,y);g.lineTo(x,y);g.lineTo(x,y+v*l);g.stroke()}g.fillStyle="#ff4b3a";if(calm||time%1.2<.8){g.beginPath();g.arc(x0+34*S,y0+36*S,11*S,0,7);g.fill()}g.globalAlpha=1;g.shadowBlur=0}
+function rails(){const im=IM.track,tw=1224*S,th=77*S;let x=(X(0)%tw+tw)%tw-tw;for(;x<W;x+=tw)g.drawImage(im,x,Y(G-7),tw+1,th)}
+function coins(){for(let i=0;i<4;i++)for(let k=-2;k<=2;k++){const wx=(i+.26)*STEP+k*92,d=wx-pos*STEP;if(Math.abs(d)>1100||d<30&&d>-1100)continue;sprite("coin",10,Math.floor(time*14+k*2+90)%10,X(wx)-34*S,Y(G-190-34*Math.cos(k*.8)),1.15*S)}}
+function portal(b,col){const x=X(b*STEP);if(x<-W*.4||x>W*1.4)return;const cy=Y(G-300),ry=430*S,rx=92*S;g.save();g.globalCompositeOperation="lighter";const q=g.createRadialGradient(x,cy,ry*.2,x,cy,ry*1.25);q.addColorStop(0,`rgba(${col},.5)`);q.addColorStop(1,`rgba(${col},0)`);g.fillStyle=q;g.save();g.translate(x,0);g.scale(.42,1);g.translate(-x,0);g.fillRect(x-ry*1.4,cy-ry*1.4,ry*2.800,ry*2.800);g.restore();
+  for(let i=0;i<5;i++){g.strokeStyle=`rgba(${i%2?"255,255,255":col},${.85-.13*i})`;g.lineWidth=(15-2.400*i)*S;g.beginPath();g.ellipse(x,cy,rx+Math.sin(time*3+i*1.700)*7*S,ry+Math.cos(time*2.300+i)*9*S-i*9*S,Math.sin(time*.9+i*2)*.02,0,7);g.stroke()}
+  g.fillStyle="#fff";for(let i=0;i<22;i++){const a=i*.2856+time*(1.2+.3*(i%3)),r=1+.09*Math.sin(time*4+i*2);g.globalAlpha=.4+.5*Math.sin(i*5+time*6)**2;g.beginPath();g.arc(x+Math.cos(a)*rx*r,cy+Math.sin(a)*ry*r,(3+i%4)*S,0,7);g.fill()}g.restore()}
+function cat(){const x=cx,rail=Y(G),bob=calm?0:Math.sin(dist*.045)*2.200*Math.min(1,Math.abs(vel)*3)+Math.sin(time*2.400)*1.300,y=rail+(bob-hopY)*S;
+  g.fillStyle="rgba(0,0,0,.35)";g.beginPath();g.ellipse(x,rail+8*S,190*S*(1-hopY/420),13*S,0,0,7);g.fill();g.save();g.translate(x,y);g.rotate(Math.max(-.09,Math.min(.09,-vel*.045))-hopY*.0006);
+  const f=Math.floor(time*(9+Math.min(14,Math.abs(vel)*10)))%12;sprite("cat",12,f,-136*S,(-125-220.800)*S,S);sprite("cart",8,((Math.floor(dist/22)%8)+8)%8,-174*S,(-6-208.600)*S,S);g.restore();
+  if(Math.abs(vel)>.5&&hopY<2){g.fillStyle="#ffcf6a";for(let i=0;i<7;i++){g.globalAlpha=Math.random();const s=(2+Math.random()*4)*S;g.fillRect(x-Math.sign(vel)*(70+Math.random()*150)*S,rail-Math.random()*46*S,s*2,s)}g.globalAlpha=1}
+  if(vote.face>=0&&Math.abs(pos-3)<.4){const r=74*S*(1+.18*Math.max(0,bubble)),bx=x+165*S,by=y-430*S;g.fillStyle="#fff6dc";g.beginPath();g.arc(bx,by,r*1.22,0,7);g.fill();g.beginPath();g.moveTo(bx-70*S,by+44*S);g.lineTo(bx-112*S,by+134*S);g.lineTo(bx-14*S,by+84*S);g.fill();const im=IM.faces;g.drawImage(im,vote.face*200,0,200,200,bx-r,by-r,r*2,r*2)}}
+let last=0;function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||.016);last=now;time+=dt;const p0=pos;
+  if(!drag){const a=(aim-pos)*26-vel*8.400;vel+=a*dt;pos+=vel*dt;if(Math.abs(aim-pos)<.0004&&Math.abs(vel)<.002){pos=aim;vel=0}}else vel+=((pos-drag.p)/dt-vel)*.25,drag.p=pos;
+  dist+=(pos-p0)*STEP;if(hop>0){hop-=dt*2;hopY=Math.sin(Math.min(1,1-hop)*Math.PI)*95;if(hop<=0)hopY=0}bubble=Math.max(0,bubble-dt*3);
+  const w=WORLDS.findIndex(o=>pos<o.to);if(w!==world){world=w;flash=1;if(has("6.1"))tg.HapticFeedback.notificationOccurred("success")}flash=Math.max(0,flash-dt*2.600);
+  let x0=0;for(let i=0;i<3;i++){const x1=i<2?Math.min(W,X(WORLDS[i].to*STEP)):W;if(x1>x0){drawWorld(i,x0,x1);x0=x1}if(x0>=W)break}
+  const sh=g.createLinearGradient(0,Y(G+40),0,Y(G+190));sh.addColorStop(0,"rgba(8,6,4,0)");sh.addColorStop(1,"rgba(8,6,4,.66)");g.fillStyle=sh;g.fillRect(0,Y(G+40),W,H);
+  rails();coins();cat();finder();portal(1.5,WORLDS[0].glow.join());portal(3.5,WORLDS[1].glow.join());if(flash){g.fillStyle=`rgba(255,255,255,${flash*flash*.8})`;g.fillRect(0,0,W,H)}
+  show(Math.max(0,Math.min(4,Math.round(drag?pos:aim))))}
+function goTo(i){aim=Math.max(0,Math.min(4,i))}
+/* ---------- палець, клавіші, нахил ---------- */
+cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,s:pos,p:pos,id:e.pointerId,t:performance.now()};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{if(drag&&e.pointerId===drag.id)pos=Math.max(-.12,Math.min(4.12,drag.s-(e.clientX-drag.x)/Math.min(innerWidth,520)*1.050))});
+const up=e=>{if(!drag)return;const dx=e.clientX-drag.x,quick=performance.now()-drag.t<350,from=Math.round(drag.s);aim=Math.abs(dx)<8?from:quick&&Math.abs(dx)>24?from-Math.sign(dx):Math.round(pos-Math.sign(dx)*.22);aim=Math.max(0,Math.min(4,aim));if(Math.abs(dx)<8){hop=hop>0?hop:1;buzz("medium")}drag=null};
+cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+addEventListener("keydown",e=>{if(e.key==="ArrowRight")goTo(Math.round(aim)+1);if(e.key==="ArrowLeft")goTo(Math.round(aim)-1)});
+addEventListener("resize",size);
+/* ---------- старт ---------- */
+(async()=>{let n=0;const bar=$("#load u"),step=()=>bar.style.width=100*++n/(NAMES.length+1)+"%";
+  if(inTg){tg.ready();tg.expand();try{tg.setHeaderColor("#1c2a16");tg.setBackgroundColor("#14180d");if(has("7.7"))tg.disableVerticalSwipes();if(has("8.0")&&/ios|android/.test(tg.platform))tg.requestFullscreen()}catch(e){}}
+  try{await Promise.all([document.fonts.load("20px Lilita").then(step,step),...NAMES.map(k=>new Promise((ok,no)=>{const i=new Image;i.onload=()=>{IM[k]=i;step();ok()};i.onerror=()=>no(k);i.src="a/"+k+".webp"}))])}
+  catch(k){$("#load").innerHTML="";const b=el("button","b",T.play[2]);b.onclick=()=>web(GAME);$("#load").append(b);return}
+  const want=(inTg&&tg.initDataUnsafe.start_param)||new URLSearchParams(location.search).get("s")||"play",i=Math.max(0,STOPS.findIndex(s=>s.id===want));
+  size();pos=calm?i:i-.55;aim=i;render(i);requestAnimationFrame(frame);$("#load").style.opacity=0;setTimeout(()=>$("#load").remove(),400)})();
+</script>
+</body>
+</html>
