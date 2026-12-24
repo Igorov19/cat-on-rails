@@ -23,12 +23,11 @@ p{font-size:clamp(15px,1.95vh,17px);text-wrap:balance}
 .b:active{transform:translateY(4px);box-shadow:0 1px 0 #8f2c03,0 3px 8px #0009}
 .b.g{background:linear-gradient(#3c9b78,#1c6049);box-shadow:0 5px 0 #0d3327,0 9px 18px #0009;text-shadow:0 2px 0 #0d3327}.b.g:active{box-shadow:0 1px 0 #0d3327}
 .b:disabled{filter:saturate(.25) brightness(.75)}
-.b:focus-visible,.stop:focus-visible,.face:focus-visible,.chip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.b:focus-visible,.stop:focus-visible,.face:focus-visible,.more:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .faces{display:flex;justify-content:center;gap:4px;margin-bottom:2px}#card.fb{gap:clamp(6px,1.1vh,12px)}#card.fb .b{padding:clamp(11px,1.5vh,16px) 12px}
 .face{pointer-events:auto;width:clamp(46px,min(15.5vw,7.4vh),66px);aspect-ratio:1;border:0;border-radius:50%;background:url(a/faces.webp) 0 0/500% 100%;filter:saturate(.55) brightness(.72);transition:transform .16s,filter .16s;cursor:pointer}
 .face.on{transform:scale(1.2);filter:drop-shadow(0 0 8px var(--sun))}
-.chips{display:flex;justify-content:center;gap:7px}
-.chip{pointer-events:auto;border:2px solid #fff5;border-radius:12px;background:#0007;color:var(--cream);font:600 14px system-ui;padding:9px 11px;cursor:pointer}.chip.on{background:var(--sun);border-color:var(--sun);color:var(--bark)}
+.more{pointer-events:auto;border:0;background:none;color:var(--cream);font:600 15px system-ui;text-decoration:underline;text-underline-offset:4px;padding:6px;cursor:pointer;text-shadow:inherit}
 #line{position:relative;display:flex;justify-content:space-between;height:62px;margin-top:6px}
 #line:before,#line:after{content:"";position:absolute;left:8%;right:8%;top:19px;height:3px;background:#d9d2c0;box-shadow:0 7px 0 #d9d2c0;border-radius:2px;opacity:.85}
 #line:after{height:15px;top:16px;background:repeating-linear-gradient(90deg,#6b4122 0 5px,transparent 5px 15px);box-shadow:none;z-index:-1}
@@ -40,6 +39,7 @@ h1{position:absolute;left:0;right:0;top:calc(var(--st) + var(--tg-safe-area-inse
 #load{position:absolute;inset:0;background:#14180d;display:grid;place-content:center;justify-items:center;gap:18px;transition:opacity .35s;z-index:5}#load b{display:block;width:210px;height:12px;border-radius:7px;background:#fff2;overflow:hidden}#load u{display:block;height:100%;width:0;background:var(--sun)}#load img{width:120px;border-radius:26px}
 @media (orientation:landscape) and (max-height:520px){#ui{left:auto;right:0;width:46%;height:100%;padding-top:54px}h1{font-size:30px;right:46%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:lang(uk) h2,:lang(uk) .b,:lang(uk) .stop span{font-family:system-ui,-apple-system,Roboto,sans-serif;font-weight:800;letter-spacing:-.01em}:lang(uk) h2{font-size:clamp(24px,3.900vh,34px)}
 </style>
 </head>
 <body>
@@ -52,24 +52,30 @@ h1{position:absolute;left:0;right:0;top:calc(var(--st) + var(--tg-safe-area-inse
 /* ---------- вміст: тексти, адреси, станції ---------- */
 const GAME="https://igorov19.github.io/cat-on-rails/",APK="https://github.com/Igorov19/cat-on-rails/releases/latest/download/CatOnRails.apk",BOT="https://t.me/catonrails_bot",CHANNEL="https://t.me/catonrails";
 const tg=window.Telegram&&Telegram.WebApp,inTg=!!(tg&&tg.initData),has=v=>inTg&&tg.isVersionAtLeast(v);
-const lang=((inTg&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.language_code)||navigator.language||"en").toLowerCase().startsWith("de")?"de":"en";
+const lang=((inTg&&tg.initDataUnsafe.user&&tg.initDataUnsafe.user.language_code)||navigator.language||"en").toLowerCase().slice(0,2).replace(/^(?!de|uk).*$/,"en");
 const isAndroid=/android/i.test(navigator.userAgent),isApple=/iphone|ipad|ipod/i.test(navigator.userAgent);
 const T={en:{nav:["Play","Android","Photo","Feedback","Next"],
  play:["Take the cat for a ride","Two worlds, two bosses, about 10 minutes. Turn your phone sideways to play.","Play now"],
  apk:["Install it on Android","53 MB. Your phone will ask you to allow the download. Prefer not to install? Play in the browser.","Download the game"],ios:["iPhone needs no download","The game opens right in your browser. The Android file is for Android phones only.","Play on iPhone"],
  photo:["Get your photo with the cat","Were you in our TikTok LIVE? Send the bot your TikTok name and it looks for your picture.","Find my photo"],
- fb:["How was your ride?","","Send to the cat"],far:["Jungle","Cobra","Snow","Yeti"],farq:"How far did you get?",
+ fb:["How was the game?","Tap a face. Then a chat opens and you simply type what you think.","Write my opinion","Tap a face first"],all:"See what others say",
  next:["Next stop: the volcano","A giant worm is waiting there. Viktor invents this game and builds it together with Claude, an AI by Anthropic.","Follow the channel"]},
 de:{nav:["Spielen","Android","Foto","Feedback","Bald"],
  play:["Fahr mit der Katze los","Zwei Welten, zwei Bosse, etwa 10 Minuten. Dreh dein Handy zum Spielen quer.","Jetzt spielen"],
  apk:["Auf Android installieren","53 MB. Dein Handy fragt, ob du den Download erlaubst. Lieber nicht installieren? Spiel im Browser.","Spiel herunterladen"],ios:["Auf dem iPhone ohne Download","Das Spiel öffnet sich direkt im Browser. Die Android-Datei ist nur für Android-Handys.","Auf dem iPhone spielen"],
  photo:["Hol dir dein Foto mit der Katze","Warst du in unserem TikTok LIVE? Schick dem Bot deinen TikTok-Namen und er sucht dein Bild.","Mein Foto finden"],
- fb:["Wie war deine Fahrt?","","An die Katze senden"],far:["Dschungel","Kobra","Schnee","Yeti"],farq:"Wie weit bist du gekommen?",
- next:["Nächster Halt: der Vulkan","Dort wartet ein Riesenwurm. Viktor erfindet dieses Spiel und baut es zusammen mit Claude, einer KI von Anthropic.","Dem Kanal folgen"]}}[lang];
+ fb:["Wie war das Spiel?","Tippe auf ein Gesicht. Dann öffnet sich ein Chat und du schreibst einfach deine Meinung.","Meinung schreiben","Tippe zuerst auf ein Gesicht"],all:"Was andere sagen",
+ next:["Nächster Halt: der Vulkan","Dort wartet ein Riesenwurm. Viktor erfindet dieses Spiel und baut es zusammen mit Claude, einer KI von Anthropic.","Dem Kanal folgen"]},
+uk:{nav:["Грати","Android","Фото","Відгук","Далі"],
+ play:["Прокатай кота","Два світи, два боси, приблизно 10 хвилин. Щоб грати, поверни телефон боком.","Грати"],
+ apk:["Встанови на Android","53 МБ. Телефон попросить дозволити завантаження. Не хочеш встановлювати? Грай у браузері.","Завантажити гру"],ios:["На iPhone без завантаження","Гра відкриється просто в браузері. Файл для Android підходить лише телефонам Android.","Грати на iPhone"],
+ photo:["Забери своє фото з котом","Був у нашому ефірі TikTok? Напиши боту свій нік, і він знайде твоє фото.","Знайти моє фото"],
+ fb:["Як тобі гра?","Торкнись мордочки. Потім відкриється чат, і ти просто напишеш свою думку.","Написати думку","Спершу торкнись мордочки"],all:"Що кажуть інші",
+ next:["Наступна зупинка: вулкан","Там чекає велетенський черв'як. Віктор придумує цю гру й робить її разом із Claude, ШІ від Anthropic.","Підписатися на канал"]}}[lang];
 document.documentElement.lang=lang;
 const web=u=>inTg?tg.openLink(u):window.open(u,"_blank")||(location.href=u),tme=u=>inTg?tg.openTelegramLink(u):location.href=u;
-const vote={face:-1,far:-1};
-const STOPS=[{id:"play",t:T.play,go:()=>web(GAME)},{id:"apk",t:isApple?T.ios:T.apk,go:()=>web(isApple?GAME:APK)},{id:"photo",t:T.photo,go:()=>tme(BOT+"?start=photo")},{id:"feedback",t:T.fb,go:()=>tme(`${BOT}?start=fb_${vote.face+1}_${vote.far+1}`)},{id:"next",t:T.next,go:()=>tme(CHANNEL)}];
+const vote={face:-1};
+const STOPS=[{id:"play",t:T.play,go:()=>web(GAME)},{id:"apk",t:isApple?T.ios:T.apk,go:()=>web(isApple?GAME:APK)},{id:"photo",t:T.photo,go:()=>tme(BOT+"?start=photo")},{id:"feedback",t:T.fb,go:()=>tme(`${BOT}?start=fb_${vote.face+1}_0`)},{id:"next",t:T.next,go:()=>tme(CHANNEL)}];
 const ICON=['<path d="M7 4l13 8-13 8z"/>','<path d="M11 3h2v9l3.5-3.5L18 10l-6 6-6-6 1.500-1.500L11 12zM4 18h16v3H4z"/>','<path d="M9 4l-1.500 2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-3.500L15 4zm3 4.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9z"/>','<path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 5v-5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>','<path d="M2 21L9 8l1.500 1.500L12 8l1.500 1.500L15 8l7 13zM11 2h2v4h-2z"/>'];
 /* ---------- екран ---------- */
 const $=q=>document.querySelector(q),card=$("#card"),line=$("#line");let cur=-1;
@@ -78,9 +84,9 @@ STOPS.forEach((s,i)=>{const b=document.createElement("button");b.className="stop
 const el=(n,c,t)=>{const e=document.createElement(n);if(c)e.className=c;if(t)e.textContent=t;return e};
 function render(i){const s=STOPS[i];card.classList.toggle("fb",s.id==="feedback");card.replaceChildren(el("h2","",s.t[0]));
   if(s.id==="feedback"){const f=el("div","faces");for(let k=0;k<5;k++){const b=el("button","face"+(vote.face===k?" on":""));b.style.backgroundPositionX=k*25+"%";b.setAttribute("aria-label",(k+1)+"/5");b.onclick=()=>{vote.face=k;bubble=1;buzz("medium");render(i)};f.append(b)}
-    const h=el("div","chips");T.far.forEach((x,k)=>{const b=el("button","chip"+(vote.far===k?" on":""),x);b.onclick=()=>{vote.far=k;buzz();render(i)};h.append(b)});card.append(f,el("p","",T.farq),h)}
+    card.append(el("p","",s.t[1]),f)}
   else card.append(el("p","",s.t[1]));
-  const r=el("div","row"),b=el("button","b"+(s.id==="apk"&&!isApple?" g":""),s.t[2]);b.disabled=s.id==="feedback"&&vote.face<0;b.onclick=()=>{buzz("heavy");hop=1;s.go()};r.append(b);card.append(r)}
+  const r=el("div","row"),b=el("button","b"+(s.id==="apk"&&!isApple?" g":""),s.t[s.id==="feedback"&&vote.face<0?3:2]);b.disabled=s.id==="feedback"&&vote.face<0;b.onclick=()=>{buzz("heavy");hop=1;s.go()};r.append(b);card.append(r);if(s.id==="feedback"){const c=el("button","more",T.all);c.onclick=()=>tme(CHANNEL+"/5?comment=1");card.append(c)}}
 function show(i){if(i===cur)return;cur=i;[...line.children].forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-current",k===i?"step":"false")});card.classList.add("off");buzz("rigid");setTimeout(()=>{render(i);card.classList.remove("off")},150)}
 /* ---------- світ: шари графіки з гри, один вимір = піксель екрана гри заввишки 1080 ---------- */
 const cv=$("#c"),g=cv.getContext("2d"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches,STEP=1750,G=965;
