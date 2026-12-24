@@ -1,0 +1,30 @@
+<!doctype html><html lang="en" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14180d"><title>Cat on Rails</title><link rel="icon" href="../icon.jpg">
+<meta property="og:title" content="Cat on Rails: free test"><meta property="og:image" content="https://igorov19.github.io/cat-on-rails/join/poster.jpg">
+<style>
+@font-face{font-family:Lilita;src:url(../hub/a/lilita.ttf);font-display:swap}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#14180d;color:#fff6df;font:500 17px/1.45 system-ui,-apple-system,Roboto,sans-serif}
+main{min-height:100svh;max-width:520px;margin:auto;display:flex;flex-direction:column}
+.v{position:relative;flex:1 1 0;min-height:44svh;overflow:hidden}.v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.v:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#14180d)}
+.c{padding:0 22px calc(20px + env(safe-area-inset-bottom));text-align:center;margin-top:-34px;position:relative}
+h1{font:400 34px/1.1 Lilita,system-ui;margin:0 0 8px;color:#ffd12e;text-wrap:balance}:lang(uk) h1{font:800 28px/1.15 system-ui}
+p{margin:0 0 18px;text-wrap:balance}a{color:inherit}
+.b{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;border:0;border-radius:20px;font:700 21px system-ui,-apple-system,Roboto,sans-serif;color:#fff;background:#1b87d6;box-shadow:0 5px 0 #0f5c96;text-decoration:none;cursor:pointer}.b:active{transform:translateY(3px);box-shadow:0 2px 0 #0f5c96}.b svg{width:28px;height:28px;flex:none}
+.p{display:inline-block;margin-top:16px;padding:8px;font-weight:600}
+#h{display:none;margin-top:18px;padding:16px;border-radius:18px;background:#262c19;text-align:left}#h.on{display:block}#h b{display:block;margin-bottom:6px;color:#ffd12e}#h ol{margin:0 0 14px;padding-left:22px}
+.k{width:100%;min-height:50px;border:2px solid #ffd12e;border-radius:14px;background:none;color:#ffd12e;font:700 17px system-ui;cursor:pointer}
+:focus-visible{outline:3px solid #ffd12e;outline-offset:3px}
+</style></head><body><main><div class="v"><video src="hero.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video></div>
+<div class="c"><h1 id="t"></h1><p id="s"></p><a class="b" id="go" href="https://t.me/catonrails"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 11.2 20.4 4c1-.4 1.8.3 1.5 1.5l-3 14c-.2 1-1 1.300-1.900.8l-4.600-3.400-2.200 2.100c-.5.5-1 .3-1.100-.4l-.5-4.300 8-7.300-9.900 6.300-4.100-1.300c-1-.3-1-1.200 0-1.800z"/></svg><span id="g"></span></a>
+<div id="h" role="status"><b id="h0"></b><ol><li id="h1"></li><li id="h2"></li></ol><button class="k" id="k"></button></div>
+<a class="p" id="p" href="../"></a></div></main>
+<script>
+const L={en:["Come test my game!","Free for iPhone and Android. Were you in the LIVE? Get your photo with the cat.","Open in Telegram","Telegram did not open?","Tap ••• or the share icon at the top of the screen.","Choose “Open in browser”, then tap the blue button again.","Copy the address","Copied: t.me/catonrails","No Telegram? Play in the browser"],
+de:["Teste mein Spiel!","Kostenlos für iPhone und Android. Warst du im LIVE? Hol dir dein Foto mit der Katze.","In Telegram öffnen","Telegram geht nicht auf?","Tippe oben auf ••• oder auf das Teilen-Symbol.","Wähle „Im Browser öffnen“ und tippe noch einmal auf den blauen Knopf.","Adresse kopieren","Kopiert: t.me/catonrails","Kein Telegram? Im Browser spielen"],
+uk:["Протестуй мою гру!","Безкоштовно для iPhone та Android. Був в ефірі? Забери своє фото з котом.","Відкрити в Telegram","Telegram не відкрився?","Торкнись ••• або значка «Поділитися» вгорі екрана.","Вибери «Відкрити в браузері» і ще раз натисни синю кнопку.","Скопіювати адресу","Скопійовано: t.me/catonrails","Немає Telegram? Грай у браузері"]};
+const l=(navigator.language||"en").slice(0,2),T=L[l]||L.en,$=i=>document.getElementById(i);document.documentElement.lang=L[l]?l:"en";
+["t","s","g","h0","h1","h2","k"].forEach((i,n)=>$(i).textContent=T[n]);$("p").textContent=T[8];
+// Телефон: одразу застосунок Telegram; якщо сторінка лишилась на екрані, показуємо підказку. Комп'ютер: звичайна сторінка t.me.
+const phone=/iPhone|iPad|Android/i.test(navigator.userAgent);
+$("go").onclick=e=>{if(!phone)return;e.preventDefault();location.href="tg://resolve?domain=catonrails";setTimeout(()=>{if(!document.hidden)$("h").classList.add("on"),$("h").scrollIntoView({behavior:"smooth",block:"end"})},1600)};
+$("k").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText("https://t.me/catonrails");ok=true}catch(e){const i=document.createElement("textarea");i.value="https://t.me/catonrails";document.body.append(i);i.select();try{ok=document.execCommand("copy")}catch(x){}i.remove()}$("k").textContent=ok?T[7]:"t.me/catonrails"};
+</script></body></html>
